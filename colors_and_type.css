@@ -1,0 +1,163 @@
+/* =============================================================
+ * The Fun Tour — Colors & Type
+ * Drop into <head>:
+ *   <link rel="stylesheet" href="colors_and_type.css">
+ * ============================================================= */
+
+/* Display font: Recoleta is not on Google Fonts — substituted with
+   Fraunces (display, heavy, slightly soft) as the closest open-source
+   match. SWAP TO RECOLETA when font files are available.
+   Body font: Manrope — humanist, geometric, neutral. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ---- Brand colors ---------------------------------------- */
+  --pumpkin-orange: #F26C1F;
+  --pumpkin-orange-700: #D85912;   /* hover/press */
+  --pumpkin-orange-100: #FDE2CF;   /* tint, badge bg */
+
+  --royal-blue: #1E3A8A;
+  --royal-blue-700: #182E6E;       /* hover/press */
+  --royal-blue-100: #DCE3F4;       /* tint, badge bg */
+
+  /* ---- Neutrals -------------------------------------------- */
+  --ink: #0A0A0A;
+  --white: #FFFFFF;
+  --cream: #FFF8F0;                /* default content bg */
+  --stone: #F4EFE8;                /* cards, dividers */
+  --stone-200: #E6DFD3;            /* borders */
+  --slate: #4A5160;                /* secondary text */
+
+  /* ---- Semantic -------------------------------------------- */
+  --success: #2E8B57;
+  --warning: #F2A03D;
+  --error:   #D7423A;
+
+  /* ---- Semantic foreground / background -------------------- */
+  --bg:        var(--cream);
+  --bg-alt:    var(--stone);
+  --surface:   var(--white);
+  --fg:        var(--ink);
+  --fg-muted:  var(--slate);
+  --fg-invert: var(--white);
+  --link:      var(--royal-blue);
+  --accent:    var(--pumpkin-orange);
+  --border:    var(--stone-200);
+
+  /* ---- Type families --------------------------------------- */
+  --font-display: 'Fraunces', 'Recoleta', 'Sharp Grotesk', Georgia, serif;
+  --font-body:    'Manrope', 'Inter', 'Geist', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* ---- Type scale (desktop, in px so it's explicit) -------- */
+  --fs-hero:    80px;
+  --fs-h1:      56px;
+  --fs-h2:      40px;
+  --fs-h3:      28px;
+  --fs-lead:    20px;
+  --fs-body:    16px;
+  --fs-small:   14px;
+  --fs-caption: 12px;
+
+  /* ---- Spacing (4px base) ---------------------------------- */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-24:  96px;
+  --space-32: 128px;
+  --space-40: 160px;
+
+  /* ---- Radius ---------------------------------------------- */
+  --radius-sm:   8px;
+  --radius-md:  16px;
+  --radius-lg:  24px;
+  --radius-xl:  32px;
+  --radius-pill: 9999px;
+
+  /* ---- Elevation ------------------------------------------- */
+  --shadow-subtle:   0 2px 8px rgba(10,10,10,0.06);
+  --shadow-card:     0 8px 24px rgba(10,10,10,0.08);
+  --shadow-floating: 0 16px 40px rgba(242,108,31,0.18);
+
+  /* ---- Motion ---------------------------------------------- */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* gentle bounce */
+  --dur-fast:   120ms;
+  --dur-base:   220ms;
+  --dur-slow:   360ms;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --fs-hero: 44px;
+    --fs-h1:   36px;
+    --fs-h2:   28px;
+    --fs-h3:   22px;
+    --fs-lead: 18px;
+  }
+}
+
+/* =============================================================
+ * Base elements — semantic defaults that match the brand
+ * ============================================================= */
+
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--fg);
+  background: var(--bg);
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, .display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-4);
+  text-wrap: balance;
+}
+
+.hero {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-hero);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-6);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-h1); line-height: 1.1; }
+h2 { font-size: var(--fs-h2); line-height: 1.15; }
+h3 { font-size: var(--fs-h3); line-height: 1.2; font-weight: 700; }
+
+p, .body { font-size: var(--fs-body); line-height: 1.6; margin: 0 0 var(--space-4); }
+.lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--fg-muted); }
+.small { font-size: var(--fs-small); line-height: 1.5; }
+.caption {
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--royal-blue-700); }
+
+/* The signature highlight — single key word in pumpkin-orange */
+.hl, mark.hl { color: var(--pumpkin-orange); background: transparent; font: inherit; }
+
+/* Selection */
+::selection { background: var(--pumpkin-orange); color: var(--white); }
