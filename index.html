@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <title>The Fun Tour — The happiest way to discover London</title>
-<meta name="viewport" content="width=1440" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" href="colors_and_type.css" />
 <link rel="stylesheet" href="homepage.css" />
+<link rel="stylesheet" href="mobile.css" />
 </head>
 <body>
 <div id="root"></div>
@@ -22,6 +23,7 @@
 <script type="text/babel" src="components/tours.jsx"></script>
 <script type="text/babel" src="components/reviews.jsx"></script>
 <script type="text/babel" src="components/footer.jsx"></script>
+<script type="text/babel" src="components/mobile-app.jsx"></script>
 
 <script type="text/babel">
   function App() {
@@ -43,7 +45,19 @@
       </div>
     );
   }
-  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+  function Root() {
+    const mq = React.useMemo(() => window.matchMedia('(max-width: 767px)'), []);
+    const [isMobile, setIsMobile] = React.useState(mq.matches);
+    React.useEffect(() => {
+      const onChange = (e) => setIsMobile(e.matches);
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    }, [mq]);
+    return isMobile ? <MobileApp /> : <App />;
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<Root />);
 </script>
 </body>
 </html>

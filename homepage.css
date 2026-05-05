@@ -50,6 +50,7 @@ body { background: var(--cream); overflow-x: hidden; }
   display: inline-flex; align-items: center; gap: 10px;
   letter-spacing: -0.005em;
   text-decoration: none;
+  white-space: nowrap;
 }
 .btn:active { transform: scale(0.98); }
 .btn-pri {
@@ -119,6 +120,7 @@ body { background: var(--cream); overflow-x: hidden; }
 .nav-links a {
   color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px;
   transition: color 220ms;
+  white-space: nowrap;
 }
 .nav-links a:hover { color: var(--pumpkin-orange); }
 .nav-right { display: flex; align-items: center; gap: 16px; }
@@ -141,8 +143,8 @@ body { background: var(--cream); overflow-x: hidden; }
   margin: 0 auto;
   padding: 56px 40px 120px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
   align-items: center;
   position: relative;
   z-index: 2;
@@ -152,8 +154,8 @@ body { background: var(--cream); overflow-x: hidden; }
 .hero-headline {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 96px;
-  line-height: 0.92;
+  font-size: 80px;
+  line-height: 0.96;
   letter-spacing: -0.035em;
   color: var(--ink);
   margin: 0 0 28px;
@@ -165,16 +167,7 @@ body { background: var(--cream); overflow-x: hidden; }
   position: relative;
   white-space: nowrap;
 }
-.hero-headline .hl-line::after {
-  content: '';
-  position: absolute;
-  left: 0; right: 0; bottom: -2px;
-  height: 14px;
-  background: var(--pumpkin-orange);
-  border-radius: 9999px;
-  z-index: -1;
-  opacity: 0;
-}
+.hero-headline .hl-line::after { display: none; }
 .hero-sub {
   font-family: var(--font-body);
   font-size: 20px;
@@ -250,8 +243,8 @@ body { background: var(--cream); overflow-x: hidden; }
   flex-shrink: 0;
 }
 .hero-ticket .icon-ring i { width: 22px; height: 22px; }
-.hero-ticket .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate); font-weight: 700; }
-.hero-ticket .val { font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--ink); letter-spacing: -0.01em; }
+.hero-ticket .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate); font-weight: 700; white-space: nowrap; }
+.hero-ticket .val { font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--ink); letter-spacing: -0.01em; white-space: nowrap; }
 
 /* floating "live now" on hero photo */
 .hero-live {
@@ -269,7 +262,9 @@ body { background: var(--cream); overflow-x: hidden; }
   font-weight: 800;
   font-size: 18px;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
+.hero-live small { white-space: nowrap; }
 .hero-live .live-dot {
   width: 10px; height: 10px; border-radius: 9999px; background: var(--pumpkin-orange);
   animation: pulse 1.6s var(--ease-out) infinite;
